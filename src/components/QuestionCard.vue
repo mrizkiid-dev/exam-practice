@@ -54,6 +54,11 @@ const hasOptionReasons = computed(() =>
   props.question.optionReasons.length === props.question.options.length
 )
 
+// Resolve the optional question image against the app base URL (images live under public/data/)
+const imageUrl = computed(() =>
+  props.question.image ? `${import.meta.env.BASE_URL}data/${props.question.image}` : ''
+)
+
 function toggleReason() { reasonOverride.value = !reasonOpen.value }
 
 // ── option styling ────────────────────────────────────────────────────────────
@@ -183,9 +188,16 @@ const LABELS = ['A', 'B', 'C', 'D']
         </span>
         <div class="flex-1 min-w-0">
           <p class="text-xs font-medium text-gray-400 mb-0.5">Question {{ number }} of {{ total }}</p>
-          <p class="text-gray-800 font-semibold text-base leading-snug">
-            {{ question.question }}
-          </p>
+          <!-- whitespace-pre-wrap keeps line breaks/indentation for code snippets -->
+          <p class="text-gray-800 font-semibold text-base leading-snug whitespace-pre-wrap break-words">{{ question.question }}</p>
+          <!-- Optional illustration: `image` is a path relative to public/data/ -->
+          <img
+            v-if="question.image"
+            :src="imageUrl"
+            :alt="question.imageAlt || 'Gambar soal'"
+            loading="lazy"
+            class="mt-3 w-full max-w-md rounded-lg border border-gray-200"
+          />
         </div>
       </div>
 
@@ -205,7 +217,7 @@ const LABELS = ['A', 'B', 'C', 'D']
           >
             {{ optionIcon(index) || LABELS[index] }}
           </span>
-          <span>{{ option }}</span>
+          <span class="whitespace-pre-wrap break-words text-left">{{ option }}</span>
         </button>
       </div>
 
