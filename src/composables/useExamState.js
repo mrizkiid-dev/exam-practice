@@ -139,14 +139,14 @@ async function loadExamList() {
   customExamList.value = loadCustomExams().map((e) => ({ ...e, semesterId: semesterIdOf(e.exam) }))
 
   const base = import.meta.env.BASE_URL
-  const res = await fetch(`${base}data/index.json`)
+  const res = await fetch(`${base}data/index.json`, { cache: 'no-cache' })
   semesterIndex.value = await res.json()
 
   const files = semesterIndex.value.flatMap((s) => s.files.map((file) => ({ file, semesterId: s.id })))
 
   fileExamList.value = await Promise.all(
     files.map(async ({ file, semesterId }) => {
-      const r = await fetch(`${base}data/${file}`)
+      const r = await fetch(`${base}data/${file}`, { cache: 'no-cache' })
       const data = await r.json()
       const exam = Array.isArray(data) ? {} : (data.exam ?? {})
       const qs   = Array.isArray(data) ? data : (data.questions ?? [])
@@ -187,7 +187,7 @@ function closeSemester() { activeSemester.value = null }
 
 /** Open a file-based exam. */
 async function openExam(file) {
-  const res = await fetch(`${import.meta.env.BASE_URL}data/${file}`)
+  const res = await fetch(`${import.meta.env.BASE_URL}data/${file}`, { cache: 'no-cache' })
   const data = await res.json()
   rawQuestions.value = Array.isArray(data) ? data : (data.questions ?? [])
   examInfo.value      = Array.isArray(data) ? {} : (data.exam ?? {})
