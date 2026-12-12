@@ -80,6 +80,7 @@ Aturan:
 
 Markdown yang didukung renderer (`src/utils/markdown.js`):
 - GitHub-flavoured markdown: tabel, list, blockquote, code block dengan bahasa (` ```java `, ` ```bash `, …)
+- Diagram Mermaid: code block ` ```mermaid ` otomatis digambar jadi diagram (`src/utils/mermaid.js`)
 - Rumus KaTeX: `$O(n \log n)$` (inline) dan `$$ ... $$` (blok)
 - Link antar catatan gaya Obsidian: `[[Nama Catatan]]`, `[[Nama Catatan|teks]]`, `[[Nama Catatan#Judul]]`
 - Link relatif ke `.md` lain: `[teks](../Folder Lain/Catatan.md)`

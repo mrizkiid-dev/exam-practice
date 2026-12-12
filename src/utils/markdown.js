@@ -41,6 +41,7 @@ function resolveRelative(fromPath, href) {
  * Supports, on top of GitHub-flavoured markdown:
  *  - `$inline$` and `$$block$$` math (KaTeX)
  *  - fenced code highlighting (highlight.js)
+ *  - ```mermaid diagrams (placeholder only, drawn by utils/mermaid.js)
  *  - Obsidian wikilinks `[[Note]]` / `[[Note|label]]` / `[[Note#Heading]]`
  *  - relative links to other .md files
  *
@@ -112,6 +113,10 @@ export function renderMarkdown(src, { path = '', resolveWikilink = () => null } 
 
       code(code, lang) {
         const language = (lang || '').split(/\s/)[0]
+        // Diagram source; utils/mermaid.js swaps it for an SVG once it is in the DOM
+        if (language.toLowerCase() === 'mermaid') {
+          return `<div class="mermaid-block"><pre><code class="hljs">${escapeHtml(code)}</code></pre></div>\n`
+        }
         const out = language && hljs.getLanguage(language)
           ? hljs.highlight(code, { language }).value
           : hljs.highlightAuto(code).value

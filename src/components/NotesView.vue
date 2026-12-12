@@ -2,6 +2,7 @@
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useNotes } from '../composables/useNotes'
 import { noteHref } from '../utils/noteHref'
+import { renderMermaidIn } from '../utils/mermaid'
 import NoteTree from './NoteTree.vue'
 
 /*
@@ -43,7 +44,10 @@ watch([activePath, treeLoaded], async ([p, ready]) => {
   if (!ready) return
   await loadNote(p)
   await nextTick()
+  const diagrams = renderMermaidIn(contentEl.value)
   if (pendingHeading) {
+    await diagrams // diagrams change the page height, so wait before jumping
+    if (p !== activePath.value) return
     document.getElementById(pendingHeading)?.scrollIntoView()
     pendingHeading = null
   } else {

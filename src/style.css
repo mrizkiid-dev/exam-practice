@@ -23,5 +23,9 @@
 .note-content a.wikilink { text-decoration: none; border-bottom: 1px dashed currentColor; }
 .note-content .wikilink-missing { color: #9ca3af; border-bottom: 1px dashed #d1d5db; cursor: help; }
 
+/* Mermaid diagrams: centred, scroll sideways when wider than the screen */
+.note-content .mermaid-block { overflow-x: auto; margin: 1.5em 0; }
+.note-content .mermaid-block svg { display: block; margin: 0 auto; }
+
 /* Display math scrolls instead of overflowing on small screens */
 .note-content .math-block { overflow-x: auto; overflow-y: hidden; }
