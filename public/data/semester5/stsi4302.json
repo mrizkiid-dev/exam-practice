@@ -1,0 +1,1775 @@
+{
+  "exam": {
+    "name": "Ujian Akhir Semester",
+    "matkul": "STSI4302 Administrasi Server",
+    "semester": "5",
+    "prodi": "Sistem Informasi"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "question": "MBR atau (Master Boot Record) merupakan salah satu jenis skema tabel partisi yang memiliki karakteristik berikut, KECUALI ….",
+      "options": [
+        "area 512 byte pertama pada suatu perangkat storage",
+        "memiliki kapasitas maksimum 2 Tera Byte",
+        "terdiri dari beberapa LBA (Logic Block Addressing)",
+        "hanya mendukung satu partisi aktif berupa primary partition"
+      ],
+      "answer": 2,
+      "explanation": "MBR hanya menempati satu sektor (LBA 0, 512 byte). Skema yang terdiri dari beberapa LBA adalah GPT, bukan MBR.",
+      "optionReasons": [
+        "Benar untuk MBR: MBR adalah 512 byte pertama (sektor 0) disk.",
+        "Benar untuk MBR: alamat 32-bit membatasi kapasitas maksimum ±2 TB.",
+        "Bukan karakteristik MBR — MBR hanya 1 sektor (LBA 0); GPT yang menempati beberapa LBA.",
+        "Benar untuk MBR: hanya satu partisi primer yang dapat ditandai aktif (bootable)."
+      ]
+    },
+    {
+      "id": 2,
+      "question": "Penambahan harddisk dan pemasangannya pada sistem operasi CentOS menggunakan LVM (Logical Volume Management). Istilah Volume Group pada LVM merupakan ….",
+      "options": [
+        "suatu partisi secara logik yang dibuat di atas volume group dan pada logical volume",
+        "media penyimpanan secara fisik berupa partisi secara konvensional",
+        "suatu volume yang dibuat dari satu atau beberapa physical volume dalam media penyimpanan",
+        "bagian yang membentuk logical volume"
+      ],
+      "answer": 2,
+      "explanation": "Volume Group (VG) adalah kumpulan (pool) dari satu atau beberapa Physical Volume, yang kemudian dibagi menjadi Logical Volume.",
+      "optionReasons": [
+        "Ini definisi Logical Volume (LV).",
+        "Ini definisi Physical Volume (PV).",
+        "Benar — VG dibentuk dari satu/beberapa PV.",
+        "Kurang tepat; deskripsi ini lebih mengarah ke physical extent/PV sebagai penyusun."
+      ]
+    },
+    {
+      "id": 3,
+      "question": "Proses interaksi antara DHCP Client dan Server dalam pemasangan alamat IP adalah ....",
+      "options": [
+        "request IP address ➔ acknowledge IP address ➔ offer IP address ➔ select IP address",
+        "select IP address ➔ request IP address ➔ offer IP address ➔ acknowledge IP address",
+        "request IP address ➔ offer IP address ➔ select IP address ➔ acknowledge IP address",
+        "select IP address ➔ offer IP address ➔ request IP address ➔ acknowledge IP address"
+      ],
+      "answer": 2,
+      "explanation": "Urutan DHCP: klien meminta IP (discover/request) ➔ server menawarkan (offer) ➔ klien memilih (select/request) ➔ server mengonfirmasi (acknowledge).",
+      "optionReasons": [
+        "Acknowledge tidak mungkin sebelum offer.",
+        "Klien tidak bisa memilih IP sebelum ada penawaran.",
+        "Benar — request ➔ offer ➔ select ➔ acknowledge.",
+        "Select tidak mungkin menjadi langkah pertama."
+      ]
+    },
+    {
+      "id": 4,
+      "question": "Pada DHCP server berbasis pada sistem operasi CentOS, untuk dapat mengubah masa penggunaan alamat IP oleh DHCP Client, Anda dapat memanfaatkan perintah ….",
+      "options": [
+        "nano /etc/dhcpd.conf",
+        "nano /etc/dhcp.config.example",
+        "nano /etc/dhcp.lease.example",
+        "nano /etc/dhcp.lease.conf"
+      ],
+      "answer": 0,
+      "explanation": "Lease time (default-lease-time, max-lease-time) diatur di file konfigurasi utama DHCP server, yaitu dhcpd.conf.",
+      "optionReasons": [
+        "Benar — dhcpd.conf berisi semua konfigurasi DHCP server termasuk lease time.",
+        "File contoh, bukan file konfigurasi yang dibaca server.",
+        "File ini tidak ada pada konfigurasi DHCP CentOS.",
+        "File ini tidak ada pada konfigurasi DHCP CentOS."
+      ]
+    },
+    {
+      "id": 5,
+      "question": "Jenis DRC yang memiliki karakteristik recovery point objective paling tinggi adalah ….",
+      "options": [
+        "Hot backup site",
+        "Warm backup site",
+        "Cold backup site",
+        "Tape backup"
+      ],
+      "answer": 0,
+      "explanation": "Hot site melakukan replikasi real-time sehingga titik pemulihan (RPO) paling baik — data yang hilang paling sedikit. (Catatan: bila 'paling tinggi' dimaknai nilai RPO terbesar/terburuk, jawabannya tape backup; kunci di sini mengikuti makna 'kualitas RPO terbaik'.)",
+      "optionReasons": [
+        "Benar — replikasi real-time, RPO mendekati nol (kualitas tertinggi).",
+        "Sinkronisasi berkala, RPO lebih buruk dari hot site.",
+        "Hanya fasilitas kosong, RPO jauh lebih buruk.",
+        "Backup tape bukan jenis site DRC dan RPO-nya paling buruk."
+      ]
+    },
+    {
+      "id": 6,
+      "question": "Salah satu konfigurasi firewall yang digunakan untuk mengizinkan FTP Server dapat diakses dari komputer lain adalah ….",
+      "options": [
+        "firewall - cmd -- permanent – add-port=21/tcp",
+        "firewall - cmd -- permanent – add-port=22/tcp",
+        "firewall - cmd -- permanent – add-port=23/tcp",
+        "firewall - cmd -- permanent – add-port=24/tcp"
+      ],
+      "answer": 0,
+      "explanation": "FTP menggunakan port 21/tcp untuk koneksi kontrol (command).",
+      "optionReasons": [
+        "Benar — port 21 adalah port kontrol FTP.",
+        "Port 22 adalah SSH.",
+        "Port 23 adalah Telnet.",
+        "Port 24 bukan port standar FTP."
+      ]
+    },
+    {
+      "id": 7,
+      "question": "Anda sebagai administrator CentOS hendak memasangkan hak akses pada file1.txt dengan ketentuan sebagai berikut:\n  Pemilik file : read, write, execute\n  Group dari pemilik : read\n  Orang lain : tidak ada ijin\n\nPerintah yang Anda gunakan adalah ….",
+      "options": [
+        "chmod 750 file1.txt",
+        "chmod 740 file1.txt",
+        "chmod 660 file1.txt",
+        "chmod 067 file1.txt"
+      ],
+      "answer": 1,
+      "explanation": "r=4, w=2, x=1. Pemilik rwx = 7, group r = 4, others tanpa izin = 0 → 740.",
+      "optionReasons": [
+        "750 memberi group r-x (read + execute), bukan hanya read.",
+        "Benar — 7 (rwx), 4 (r--), 0 (---).",
+        "660 = rw- untuk pemilik & group, pemilik tidak punya execute.",
+        "067 urutannya terbalik — pemilik tidak punya izin."
+      ]
+    },
+    {
+      "id": 8,
+      "question": "Berdasarkan standar TIA-492, area data center yang digunakan untuk menghubungkan ruang perkabelan data center dengan penyedia akses (perkabelan gedung) adalah ….",
+      "options": [
+        "Entrance area",
+        "Main distribution area",
+        "Horizontal distribution area",
+        "Zone distribution area"
+      ],
+      "answer": 0,
+      "explanation": "Entrance area/room (TIA-942) adalah titik pertemuan antara perkabelan data center dengan kabel dari penyedia layanan/gedung.",
+      "optionReasons": [
+        "Benar — antarmuka antara data center dan penyedia akses.",
+        "MDA adalah titik distribusi pusat (main cross-connect) di dalam data center.",
+        "HDA adalah titik distribusi kabel horizontal ke rak perangkat.",
+        "ZDA adalah titik konsolidasi opsional antara HDA dan EDA."
+      ]
+    },
+    {
+      "id": 9,
+      "question": "Mekanisme RAID yang menyediakan kemampuan fault tolerance dengan menggunakan prinsip striping pada disk yang digunakan, menggunakan dua parity dan informasi parity didistribusikan ke dalam masing-masing disk adalah ….",
+      "options": ["RAID 0", "RAID 1", "RAID 5", "RAID 6"],
+      "answer": 3,
+      "explanation": "RAID 6 = striping dengan dua parity terdistribusi (double parity), tahan kegagalan dua disk sekaligus.",
+      "optionReasons": [
+        "RAID 0 hanya striping, tanpa parity dan tanpa fault tolerance.",
+        "RAID 1 adalah mirroring, tanpa parity.",
+        "RAID 5 hanya memakai satu parity terdistribusi.",
+        "Benar — dua parity terdistribusi."
+      ]
+    },
+    {
+      "id": 10,
+      "question": "Program yang berjalan secara otomatis dan berjalan di belakang layar, salah satunya adalah NFS-idmap yang digunakan untuk ….",
+      "options": [
+        "memetakan service RPC berdasarkan port yang digunakan",
+        "mengaktifkan klien untuk mengakses folder sharing NFS",
+        "menjalankan proses RPC agar mengizinkan NFS klien untuk mengunci file pada server",
+        "menerjemahkan id pengguna dan group menjadi nama dan sebaliknya"
+      ],
+      "answer": 3,
+      "explanation": "nfs-idmap (rpc.idmapd) memetakan UID/GID ke nama user/group dan sebaliknya (dipakai NFSv4).",
+      "optionReasons": [
+        "Ini fungsi rpcbind (portmapper).",
+        "Ini fungsi layanan nfs-server / mount di klien.",
+        "Ini fungsi nfs-lock (rpc.statd/lockd).",
+        "Benar — fungsi nfs-idmap."
+      ]
+    },
+    {
+      "id": 11,
+      "question": "Perhatikan gambar dan tabel berikut!\n\nGroup   | NTFS Permission pada Folder A\nGroup A | Modify\nGroup B | Read\nGroup C | Write\nGroup D | Read\n\nUser X merupakan anggota dari group B, C dan D, maka hak akses NTFS permission yang diperoleh oleh user X adalah ….",
+      "image": "images/stsi4302/group-folder.png",
+      "imageAlt": "Diagram User X dan User Y sebagai anggota Group A–D yang mengakses FolderA",
+      "options": ["Read", "Modify", "Read, Write", "Full Control"],
+      "answer": 2,
+      "explanation": "NTFS permission dari beberapa group bersifat kumulatif (digabung). Group B (Read) + Group C (Write) + Group D (Read) = Read, Write.",
+      "optionReasons": [
+        "Kurang lengkap — Write dari Group C juga ikut terakumulasi.",
+        "Modify hanya dimiliki Group A, User X bukan anggota Group A.",
+        "Benar — gabungan Read dan Write.",
+        "Tidak ada group User X yang memiliki Full Control."
+      ]
+    },
+    {
+      "id": 12,
+      "question": "Sintaks yang digunakan untuk melakukan proses restart terhadap layanan NFS adalah ….",
+      "options": [
+        "systemctl reboot nfs-server",
+        "systemctl restart nfs-server",
+        "systemctl enable rpcbind",
+        "systemctl enable nfs-server"
+      ],
+      "answer": 1,
+      "explanation": "Perintah systemctl restart <service> digunakan untuk me-restart layanan, di sini nfs-server.",
+      "optionReasons": [
+        "'reboot' adalah perintah untuk me-reboot sistem, bukan service.",
+        "Benar.",
+        "enable mengaktifkan rpcbind saat boot, bukan restart NFS.",
+        "enable mengaktifkan nfs-server saat boot, bukan restart."
+      ]
+    },
+    {
+      "id": 13,
+      "question": "Perintah SQL yang digunakan untuk membuat akun 'userDB' dengan kata sandi 'password' pada suatu database adalah ….",
+      "options": [
+        "DROP USER 'userDB'@'localhost' IDENTIFIED BY 'password';",
+        "SELECT USER 'userDB'@'localhost' IDENTIFIED BY 'password';",
+        "CREATE USER 'userDB'@'localhost' IDENTIFIED BY 'password';",
+        "SET PASSWORD FOR 'userDB'@'localhost' = PASSWORD('password');"
+      ],
+      "answer": 2,
+      "explanation": "CREATE USER ... IDENTIFIED BY ... membuat akun baru sekaligus kata sandinya.",
+      "optionReasons": [
+        "DROP USER menghapus akun.",
+        "SELECT digunakan untuk mengambil data, bukan membuat akun.",
+        "Benar.",
+        "SET PASSWORD mengubah sandi akun yang sudah ada."
+      ]
+    },
+    {
+      "id": 14,
+      "question": "Perintah yang digunakan untuk melakukan instalasi web server pada sistem operasi CentOS adalah ….",
+      "options": [
+        "yum install apache",
+        "yum install httpd",
+        "yum install http",
+        "yum install iis"
+      ],
+      "answer": 1,
+      "explanation": "Di CentOS, paket Apache web server bernama httpd.",
+      "optionReasons": [
+        "Nama paket Apache di CentOS bukan 'apache' (itu nama di keluarga Debian: apache2).",
+        "Benar.",
+        "Paket 'http' tidak ada.",
+        "IIS adalah web server Microsoft, tidak tersedia di CentOS."
+      ]
+    },
+    {
+      "id": 15,
+      "question": "Dalam menyusun SOP pengelolaan teknologi informasi yang efektif harus memenuhi prinsip jelas dan mudah, artinya SOP teknologi informasi harus ….",
+      "options": [
+        "dibuat dengan jelas sehingga dapat diterapkan dan mengandung standar kualitas yang dapat diukur pencapaiannya",
+        "dibuat dengan jelas sehingga dapat diterapkan dan mudah dipahami oleh seluruh pemegang saham",
+        "dibuat dengan jelas sehingga dapat diperbarui mengikuti perkembangan teknologi informasi",
+        "dibuat dengan jelas sehingga dapat diterapkan dan mudah dipahami oleh seluruh entitas yang terlibat"
+      ],
+      "answer": 3,
+      "explanation": "Prinsip jelas dan mudah: SOP dapat diterapkan dan mudah dipahami oleh semua pihak yang terlibat.",
+      "optionReasons": [
+        "Standar kualitas yang dapat diukur adalah prinsip 'terukur'.",
+        "Sasaran SOP adalah pihak pelaksana, bukan pemegang saham.",
+        "Dapat diperbarui adalah prinsip 'dinamis'.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 16,
+      "question": "Perhatikan script berikut:\n\nzone \"0.168.192.in-addr.arpa\" IN {\n    type master;\n    file \"nama.ut\";\n    allow-update {none;};\n};\n\nScript berikut bertujuan untuk membuat ….",
+      "options": [
+        "Forward lookup zone di dalam file named.conf",
+        "Forward lookup zone di dalam file nama.ut",
+        "Reverse lookup zone di dalam file named.conf",
+        "Reverse lookup zone di dalam file nama.ut"
+      ],
+      "answer": 2,
+      "explanation": "Domain in-addr.arpa menandakan reverse lookup zone. Deklarasi blok zone { ... } ditulis di named.conf, sedangkan nama.ut adalah file zona yang dirujuk.",
+      "optionReasons": [
+        "in-addr.arpa menandakan reverse, bukan forward.",
+        "Bukan forward, dan deklarasi zone tidak ditulis di file zona.",
+        "Benar — deklarasi reverse zone di named.conf.",
+        "nama.ut adalah file zona (berisi record), bukan tempat deklarasi blok zone ini."
+      ]
+    },
+    {
+      "id": 17,
+      "question": "Perangkat lunak web server yang dibangun oleh Microsoft dan digunakan hanya pada sistem operasi Windows adalah ….",
+      "options": ["Apache", "Litespeed", "IIS", "Ngix"],
+      "answer": 2,
+      "explanation": "IIS (Internet Information Services) adalah web server buatan Microsoft untuk Windows.",
+      "optionReasons": [
+        "Apache dikembangkan Apache Software Foundation, lintas platform.",
+        "LiteSpeed dikembangkan LiteSpeed Technologies.",
+        "Benar.",
+        "Nginx open source, lintas platform."
+      ]
+    },
+    {
+      "id": 18,
+      "question": "SOP yang menggambarkan rangkai proses panjang dan melibatkan beberapa entitas, dibuat dalam format ….",
+      "options": ["Narasi", "Video", "Flowchart", "Gambar"],
+      "answer": 2,
+      "explanation": "Flowchart cocok untuk proses panjang dengan banyak pelaksana/entitas karena alur dan keputusan terlihat jelas.",
+      "optionReasons": [
+        "Narasi cocok untuk aktivitas pendek dan sederhana.",
+        "Video untuk menjelaskan aktivitas secara audio visual.",
+        "Benar.",
+        "Gambar untuk langkah kerja yang disertai ilustrasi."
+      ]
+    },
+    {
+      "id": 19,
+      "question": "Salah satu karakteristik cloud computing adalah on demand self service, hal tersebut berarti ….",
+      "options": [
+        "kemampuan cloud tersedia melalui jaringan dan dapat diakses melalui mekanisme standar melalui penggunaan platform client yang beragam",
+        "sumber daya komputasi penyedia dikumpulkan untuk melayani banyak konsumen menggunakan model multi-penyewa, dengan sumber daya fisik dan virtual yang berbeda sesuai dengan permintaan konsumen",
+        "kemampuan yang tersedia untuk penyediaan seringkali tampak tidak terbatas bagi konsumen dan dapat disesuaikan dalam jumlah yang diperlukan setiap saat",
+        "konsumen dapat menentukan kemampuan komputasi sesuai dengan kebutuhan secara otomatis tanpa memerlukan interaksi manusia dengan setiap penyedia layanan"
+      ],
+      "answer": 3,
+      "explanation": "On-demand self service: konsumen menyediakan sendiri sumber daya komputasi secara otomatis tanpa interaksi dengan pihak penyedia.",
+      "optionReasons": [
+        "Ini broad network access.",
+        "Ini resource pooling.",
+        "Ini rapid elasticity.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 20,
+      "question": "Mail Exchanger Record di DNS berfungsi untuk menentukan server yang bertanggungjawab ….",
+      "options": [
+        "menerima alamat email atas nama domain",
+        "mengatur pengiriman email",
+        "menemukan mail transport agent",
+        "menghubungkan user dengan mail server"
+      ],
+      "answer": 0,
+      "explanation": "MX record menunjuk mail server yang bertanggung jawab menerima email untuk suatu domain.",
+      "optionReasons": [
+        "Benar.",
+        "Pengiriman email diatur MTA (mis. Postfix), bukan MX record.",
+        "Kurang tepat; MX menunjuk server penerima email domain.",
+        "Penghubung user dengan mail server adalah MUA/mail client."
+      ]
+    },
+    {
+      "id": 21,
+      "question": "Perhatikan proses DNS query berikut:\ni. DNS resolver memberikan respon alamat IP dari suatu domain yang diperlukan, jika tidak tersedia DNS resolver akan mengirimkan permintaan ke server root DNS.\nii. DNS resolver memberikan respon dengan memberi rujukan server root\niii. DNS resolver memilih server TLD dan mengirim query ke server TLD\niv. DNS resolver melakukan query ke Authoritative DNS server\nv. DNS resolver memberikan pasangan IP dan domain ke DNS client\nvi. Server root DNS memberi daftar TLD\nvii. DNS Client query ke DNS Resolver\n\nAliran proses yang dilakukan secara iterative query adalah ….",
+      "options": [
+        "i ➔ ii ➔ iii ➔ iv ➔ v ➔ vi ➔ vii",
+        "vii ➔ vi ➔ v ➔ iv ➔ iii ➔ ii ➔ i",
+        "vii ➔ ii ➔ vi ➔ iii ➔ iv ➔ v",
+        "vii ➔ i ➔ vi ➔ iii ➔ iv ➔ v"
+      ],
+      "answer": 2,
+      "explanation": "Ciri iterative query: server tidak menyelesaikan seluruh pencarian, tetapi memberi rujukan (referral) ke server berikutnya (langkah ii). Alur vii ➔ i ➔ vi ... (opsi D) adalah pola recursive query, karena resolver sendiri yang meneruskan query ke root. (Kunci ini hasil analisis — koreksi bila kunci resmi berbeda.)",
+      "optionReasons": [
+        "Diawali langkah i, padahal proses selalu dimulai dari klien (vii).",
+        "Urutan terbalik.",
+        "Benar — ada langkah rujukan (ii), ciri iterative.",
+        "Ini pola recursive: resolver meneruskan query sendiri tanpa memberi rujukan."
+      ]
+    },
+    {
+      "id": 22,
+      "question": "DNS record yang digunakan untuk menyimpan informasi alamat IP, hostname dan time to live adalah ….",
+      "options": ["NS record", "PTR record", "A record", "AAAA record"],
+      "answer": 2,
+      "explanation": "A record memetakan hostname ke alamat IP (IPv4) beserta nilai TTL-nya.",
+      "optionReasons": [
+        "NS record menunjuk name server suatu domain.",
+        "PTR record untuk reverse lookup (IP ke hostname).",
+        "Benar.",
+        "AAAA record khusus alamat IPv6."
+      ]
+    },
+    {
+      "id": 23,
+      "question": "Secure shell merupakan protokol yang digunakan untuk mengontrol komputer dari jarak jauh secara aman. Berikut ini merupakan mekanisme pengamanan yang dilakukan oleh SSH yang TIDAK digunakan pada Telnet, KECUALI ….",
+      "options": ["Username dan password", "Public key", "Privat key", "Generator kunci"],
+      "answer": 0,
+      "explanation": "Username dan password digunakan oleh SSH maupun Telnet. Public key, private key, dan key generator hanya ada di SSH.",
+      "optionReasons": [
+        "Benar — juga dipakai Telnet, jadi ini pengecualiannya.",
+        "Hanya SSH.",
+        "Hanya SSH.",
+        "Hanya SSH (ssh-keygen)."
+      ]
+    },
+    {
+      "id": 24,
+      "question": "Konsumen diizinkan untuk men-deploy aplikasi yang dibuat ke infrastruktur cloud tetapi tidak dapat mengelola atau mengontrol infrastuktur cloud, kondisi tersebut merupakan fitur pada jenis layanan ….",
+      "options": [
+        "Platform as a service",
+        "Infrastructure as a service",
+        "Software as a service",
+        "Hardware as a service"
+      ],
+      "answer": 0,
+      "explanation": "Pada PaaS, konsumen men-deploy aplikasi buatannya di platform penyedia tanpa mengelola infrastruktur di bawahnya.",
+      "optionReasons": [
+        "Benar.",
+        "IaaS justru memberi kontrol atas OS, storage, dan jaringan virtual.",
+        "SaaS hanya memakai aplikasi jadi, tidak men-deploy aplikasi sendiri.",
+        "Bukan salah satu model layanan cloud NIST."
+      ]
+    },
+    {
+      "id": 25,
+      "question": "Perintah untuk melakukan instalasi mail client berupa perangkat lunak yang menyediakan layanan imap dan pop3 pada sistem operasi CentOS adalah ….",
+      "options": [
+        "yum install mailclient",
+        "yum install postfix",
+        "yum install dovecot",
+        "yum install imap pop3"
+      ],
+      "answer": 2,
+      "explanation": "Dovecot adalah server IMAP dan POP3 yang umum di CentOS.",
+      "optionReasons": [
+        "Paket ini tidak ada.",
+        "Postfix adalah MTA (SMTP), bukan penyedia IMAP/POP3.",
+        "Benar.",
+        "Bukan nama paket yang valid."
+      ]
+    },
+    {
+      "id": 26,
+      "question": "Metode virtualisasi yang menerapkan layanan virtualisasi dan pemisahan layanan berjalan di atas sistem operasi adalah ….",
+      "options": [
+        "Full virtualization",
+        "Hosted Architecture",
+        "Para virtualization",
+        "Baremetal architecture"
+      ],
+      "answer": 1,
+      "explanation": "Hosted architecture (hypervisor tipe 2) berjalan di atas sistem operasi host, mis. VirtualBox, VMware Workstation.",
+      "optionReasons": [
+        "Full virtualization adalah teknik simulasi lengkap hardware.",
+        "Benar.",
+        "Para virtualization memodifikasi guest OS agar sadar virtualisasi.",
+        "Baremetal berjalan langsung di atas hardware, bukan di atas OS."
+      ]
+    },
+    {
+      "id": 27,
+      "question": "Salah satu lapisan pengamanan adalah perimeter, diimplementasikan menggunakan perangkat firewall. Firewall adalah ….",
+      "options": [
+        "perangkat untuk menerapkan kebijakan keamanan, memiliki kemampuan melakukan proses penyaringan terhadap paket atau lalu lintas data yang melewati perangkat tersebut",
+        "perangkat untuk menerapkan kebijakan keamanan, memiliki kemampuan melakukan proses penyaringan terhadap paket atau lalu lintas data yang tidak melewati perangkat tersebut",
+        "perangkat yang memiliki kemampuan untuk menghubungkan antar jaringan yang berbeda melalui mekanisme routing",
+        "perangkat yang memiliki kemampuan untuk mengamankan data yang dikirimkan dari satu site ke site lainnya melalui internet"
+      ],
+      "answer": 0,
+      "explanation": "Firewall menerapkan kebijakan keamanan dengan menyaring lalu lintas yang melewatinya.",
+      "optionReasons": [
+        "Benar.",
+        "Firewall tidak bisa menyaring trafik yang tidak melewatinya.",
+        "Ini definisi router.",
+        "Ini definisi VPN."
+      ]
+    },
+    {
+      "id": 28,
+      "question": "Level data center yang memiliki toleransi downtime dalam setahun hingga 22 jam adalah ….",
+      "options": [
+        "Tier 1 - Basic",
+        "Tier 2 - Redundant Components",
+        "Tier 3 - Concurently Maintainable",
+        "Tier 4 - Fault tolerant"
+      ],
+      "answer": 1,
+      "explanation": "Tier 2 memiliki ketersediaan 99,741% atau downtime ±22 jam per tahun.",
+      "optionReasons": [
+        "Tier 1: 99,671%, downtime ±28,8 jam/tahun.",
+        "Benar — ±22 jam/tahun.",
+        "Tier 3: 99,982%, ±1,6 jam/tahun.",
+        "Tier 4: 99,995%, ±26 menit/tahun."
+      ]
+    },
+    {
+      "id": 29,
+      "question": "Sintaks pada sistem operasi CentOS yang digunakan untuk mengubah nama user1 menjadi user10 adalah ….",
+      "options": [
+        "usermod -d user1 user10",
+        "usermod -g user1 user10",
+        "usermod -l user1 user10",
+        "usermod -r user1 user10"
+      ],
+      "answer": 2,
+      "explanation": "Opsi -l (login) pada usermod digunakan untuk mengganti nama login user. (Sintaks aslinya: usermod -l <nama_baru> <nama_lama>.)",
+      "optionReasons": [
+        "-d mengubah home directory.",
+        "-g mengubah primary group.",
+        "Benar — -l mengubah nama login.",
+        "-r bukan opsi untuk mengganti nama."
+      ]
+    },
+    {
+      "id": 30,
+      "question": "Perintah /bin pada sistem operasi CentOS berisi ….",
+      "options": [
+        "sistem konfigurasi file dan skrip instalasi",
+        "linux kernel dan file yang diperlukan seperti LILO dan GRUB",
+        "program bagian dari sistem operasi seperti cat dan cp",
+        "data layanan seperti HTTP, FTP"
+      ],
+      "answer": 2,
+      "explanation": "/bin berisi program/perintah dasar sistem seperti cat, cp, ls.",
+      "optionReasons": [
+        "Ini isi /etc.",
+        "Ini isi /boot.",
+        "Benar.",
+        "Ini isi /srv."
+      ]
+    },
+    {
+      "id": 31,
+      "question": "Pembuatan user dengan menggunakan useradd pada CentOS akan menambahkan entri baru pada file /etc/home directory, hal tersebut digunakan untuk ….",
+      "options": [
+        "Menyimpan informasi password",
+        "Menyimpan informasi pengguna",
+        "Menyimpan informasi group pribadi pengguna",
+        "Menyimpan informasi izin dan hak kepemilikan"
+      ],
+      "answer": 1,
+      "explanation": "Entri baru dari useradd (di /etc/passwd, termasuk path home directory) menyimpan informasi pengguna.",
+      "optionReasons": [
+        "Password disimpan di /etc/shadow.",
+        "Benar.",
+        "Informasi group disimpan di /etc/group.",
+        "Bukan fungsi entri user baru."
+      ]
+    },
+    {
+      "id": 32,
+      "question": "Jenis pengguna sistem operasi yang memiliki kemampuan untuk menghentikan atau mengaktifkan suatu layanan tertentu adalah ....",
+      "options": ["system user", "user biasa", "user aplikasi", "super user"],
+      "answer": 3,
+      "explanation": "Super user (root/administrator) memiliki hak penuh, termasuk start/stop layanan.",
+      "optionReasons": [
+        "System user dipakai oleh layanan/daemon, bukan untuk mengelola layanan.",
+        "User biasa tidak punya hak mengelola layanan sistem.",
+        "User aplikasi terbatas pada aplikasinya.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 33,
+      "question": "Mahasiswa Universitas Terbuka berharap dapat mengakses bahan mata kuliah dan melihat nilai secara online sehingga pengelola data center perlu menyediakan … untuk memenuhi kebutuhan tersebut.",
+      "options": ["database server", "DNS server", "DHCP server", "server aplikasi"],
+      "answer": 3,
+      "explanation": "Mengakses bahan ajar dan melihat nilai secara online adalah layanan aplikasi, sehingga diperlukan server aplikasi.",
+      "optionReasons": [
+        "Database server menyimpan data, tetapi mahasiswa mengaksesnya melalui aplikasi.",
+        "DNS menerjemahkan nama domain.",
+        "DHCP memberi alamat IP otomatis.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 34,
+      "question": "Metode instalasi yang digunakan untuk dapat meng-install beberapa sistem operasi dan dapat digunakan secara simultan dan independen adalah ….",
+      "options": ["instalasi baru", "upgrade", "dual boot", "virtualisasi"],
+      "answer": 3,
+      "explanation": "Virtualisasi memungkinkan beberapa OS berjalan bersamaan (simultan) dan terisolasi.",
+      "optionReasons": [
+        "Instalasi baru hanya memasang satu OS.",
+        "Upgrade memperbarui OS yang ada.",
+        "Dual boot hanya bisa dipakai bergantian, tidak simultan.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 35,
+      "question": "Storage yang digunakan untuk menyimpan data dapat mengalami kerusakan, untuk mencegah terjadinya kehilangan data akibat kerusakan storage tersebut, untuk itu administrator harus melakukan ….",
+      "options": [
+        "update sistem operasi secara regular",
+        "troubleshooting pada server",
+        "penambahan kapasitas storage",
+        "backup secara berkala"
+      ],
+      "answer": 3,
+      "explanation": "Backup berkala memastikan data tetap tersedia walaupun storage rusak.",
+      "optionReasons": [
+        "Update OS tidak melindungi dari kerusakan disk.",
+        "Troubleshooting dilakukan setelah masalah terjadi.",
+        "Menambah kapasitas tidak mencegah kehilangan data.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 36,
+      "question": "Skema yang digunakan untuk menentukan lokasi blok data yang disimpan di harddisk sebagai pengganti dari teknologi cylinder head sector adalah ….",
+      "options": [
+        "master boot record",
+        "cylinder head sector",
+        "GUID partition table",
+        "logic block addressing"
+      ],
+      "answer": 3,
+      "explanation": "LBA (Logical Block Addressing) menggantikan CHS dengan penomoran blok secara linier.",
+      "optionReasons": [
+        "MBR adalah skema tabel partisi.",
+        "CHS adalah teknologi yang digantikan.",
+        "GPT adalah skema tabel partisi pengganti MBR.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 37,
+      "question": "Penambahan harddisk dan pemasangannya pada sistem operasi CentOS menggunakan LVM jenis physical volume yang merupakan ….",
+      "options": [
+        "Suatu volume yang dibuat dari satu atau beberapa physical volume dalam media penyimpanan",
+        "Suatu partisi secara logik yang dibuat di atas Volume group dan pada logical volume",
+        "Media penyimpanan secara fisik berupa partisi secara konvensional",
+        "Bagian yang membentuk logical volume"
+      ],
+      "answer": 2,
+      "explanation": "Physical Volume (PV) adalah disk/partisi fisik konvensional yang diinisialisasi untuk LVM.",
+      "optionReasons": [
+        "Ini definisi Volume Group.",
+        "Ini definisi Logical Volume.",
+        "Benar.",
+        "Kurang tepat — PV membentuk Volume Group, bukan langsung logical volume."
+      ]
+    },
+    {
+      "id": 38,
+      "question": "Perhatikan proses-proses yang dilakukan oleh sistem DHCP berikut!\nI. Acknowledge IP address\nII. Request IP address\nIII. Offer IP address\nIV. Select IP address\n\nBerdasarkan proses tersebut urutan proses pemasangan alamat IP yang benar oleh DHCP adalah ....",
+      "options": [
+        "I ➔ IV ➔ III ➔ II",
+        "II ➔ III ➔ IV ➔ I",
+        "III ➔ I ➔ IV ➔ II",
+        "IV ➔ III ➔ II ➔ I"
+      ],
+      "answer": 1,
+      "explanation": "Request (II) ➔ Offer (III) ➔ Select (IV) ➔ Acknowledge (I).",
+      "optionReasons": [
+        "Acknowledge tidak mungkin pertama.",
+        "Benar.",
+        "Offer tidak mungkin pertama.",
+        "Select tidak mungkin sebelum offer."
+      ]
+    },
+    {
+      "id": 39,
+      "question": "Reservasi terhadap suatu alamat IP tertentu di DHCP Server pada sistem operasi CentOS dapat dilakukan melalui perintah ….",
+      "options": [
+        "nano /etc/dhcpd.conf",
+        "nano /etc/dhcp.config.example",
+        "nano /etc/dhcp.reservation.example",
+        "nano /etc/dhcp.reservation.conf"
+      ],
+      "answer": 0,
+      "explanation": "Reservasi IP (blok host { hardware ethernet ...; fixed-address ...; }) ditulis di dhcpd.conf.",
+      "optionReasons": [
+        "Benar.",
+        "File contoh, tidak dibaca server.",
+        "File ini tidak ada.",
+        "File ini tidak ada."
+      ]
+    },
+    {
+      "id": 40,
+      "question": "Jenis DRC yang diperlukan agar Anda dapat melakukan replikasi dan sinkronisasi secara realtime adalah ….",
+      "options": [
+        "Hot backup site",
+        "Warm backup site",
+        "Cold backup site",
+        "Recovery point objective"
+      ],
+      "answer": 0,
+      "explanation": "Hot backup site mereplikasi dan menyinkronkan data secara real-time, siap mengambil alih sewaktu-waktu.",
+      "optionReasons": [
+        "Benar.",
+        "Warm site sinkronisasi secara berkala, tidak real-time.",
+        "Cold site tidak memiliki data/aplikasi yang berjalan.",
+        "RPO adalah parameter, bukan jenis DRC."
+      ]
+    },
+    {
+      "id": 41,
+      "question": "Sintaks yang digunakan untuk mengizinkan layanan FTP diakses dari komputer lain secara optimal adalah ….",
+      "options": [
+        "firewall - cmd -- permanent – add-port=20/tcp",
+        "firewall - cmd -- permanent – add-port=21/tcp",
+        "firewall - cmd -- permanent – add-port=21/tcp\nfirewall - cmd -- permanent – add-port=22/tcp",
+        "firewall - cmd -- permanent – add-port=20/tcp\nfirewall - cmd -- permanent – add-port=21/tcp"
+      ],
+      "answer": 3,
+      "explanation": "FTP memakai port 21 (kontrol) dan port 20 (data, mode aktif). Membuka keduanya membuat FTP berfungsi optimal.",
+      "optionReasons": [
+        "Hanya port data, port kontrol tertutup.",
+        "Hanya port kontrol; transfer data mode aktif bisa gagal.",
+        "Port 22 adalah SSH, bukan FTP.",
+        "Benar — port 20 dan 21."
+      ]
+    },
+    {
+      "id": 42,
+      "question": "Anda sebagai administrator CentOS hendak memasangkan hak akses pada file1.txt dengan ketentuan sebagai berikut:\n  Pemilik file : read, write dan execute\n  Group dari pemilik : read, write\n  Orang lain : read\n\nPerintah yang Anda gunakan adalah ….",
+      "options": [
+        "chmod 755 file1.txt",
+        "chmod 764 file1.txt",
+        "chmod 765 file1.txt",
+        "chmod 644 file1.txt"
+      ],
+      "answer": 1,
+      "explanation": "rwx = 7, rw- = 6, r-- = 4 → 764.",
+      "optionReasons": [
+        "755 = group r-x, others r-x.",
+        "Benar.",
+        "765 memberi others r-x (5), bukan hanya read.",
+        "644 = pemilik hanya rw-, tanpa execute."
+      ]
+    },
+    {
+      "id": 43,
+      "question": "Berdasarkan standar TIA-492, area data center yang digunakan untuk kegiatan operasional pengelola data center dan berada di luar ruang server adalah ….",
+      "options": [
+        "Equipment distribution area",
+        "Main distribution area",
+        "Telecomunication & Data Communication room",
+        "Entrance room"
+      ],
+      "answer": 2,
+      "explanation": "Telecommunications room melayani area pendukung operasional (kantor staf, NOC) yang berada di luar computer room.",
+      "optionReasons": [
+        "EDA berada di dalam ruang server, tempat rak server.",
+        "MDA berada di dalam ruang server sebagai distribusi utama.",
+        "Benar.",
+        "Entrance room adalah antarmuka dengan penyedia akses."
+      ]
+    },
+    {
+      "id": 44,
+      "question": "Mekanisme RAID yang tidak memiliki kemampuan fault tolerance adalah ….",
+      "options": ["RAID 0", "RAID 1", "RAID 2", "RAID 5"],
+      "answer": 0,
+      "explanation": "RAID 0 hanya striping tanpa redundansi; satu disk rusak berarti seluruh data hilang.",
+      "optionReasons": [
+        "Benar.",
+        "RAID 1 mirroring — fault tolerant.",
+        "RAID 2 memakai kode Hamming untuk koreksi error.",
+        "RAID 5 memakai parity terdistribusi."
+      ]
+    },
+    {
+      "id": 45,
+      "question": "Protokol pendukung Samba yang menyediakan layanan file dan print sharing adalah ….",
+      "options": [
+        "Daemon server smbd",
+        "Daemon server nmbd",
+        "Daemon server ftp",
+        "Daemon server winbindd"
+      ],
+      "answer": 0,
+      "explanation": "smbd menangani layanan berbagi file dan printer (protokol SMB/CIFS).",
+      "optionReasons": [
+        "Benar.",
+        "nmbd menangani NetBIOS name service/browsing.",
+        "FTP bukan bagian dari Samba.",
+        "winbindd mengintegrasikan autentikasi dengan domain Windows."
+      ]
+    },
+    {
+      "id": 46,
+      "question": "Perhatikan gambar dan tabel berikut!\n\nGroup   | NTFS Permission pada Folder A\nGroup A | Modify\nGroup B | Read & Execute\nGroup C | Full Control\nGroup D | Read\n\nUser X merupakan anggota dari group B, C dan D, maka hak akses NTFS permission yang diperoleh oleh user X adalah ….",
+      "image": "images/stsi4302/group-folder.png",
+      "imageAlt": "Diagram User X dan User Y sebagai anggota Group A–D yang mengakses FolderA",
+      "options": ["Read", "Modify", "Read & Execute", "Full Control"],
+      "answer": 3,
+      "explanation": "NTFS permission bersifat kumulatif: Read & Execute + Full Control + Read = Full Control.",
+      "optionReasons": [
+        "Terlalu rendah — ada Full Control dari Group C.",
+        "Modify hanya dari Group A, User X bukan anggota Group A.",
+        "Terlalu rendah — ada Full Control dari Group C.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 47,
+      "question": "Sintaks yang digunakan untuk mengizinkan layanan Samba diakses dari komputer lain adalah ….",
+      "options": [
+        "firewall - permanent – cmd – zone=public -- add-service=samba",
+        "firewall - permanent – zone=public -- add-service=samba",
+        "firewall - cmd – permanent – zone=public -- add-service=samba",
+        "firewall - cmd -- permanent -- add -- service - samba zone=public"
+      ],
+      "answer": 2,
+      "explanation": "Sintaks yang benar: firewall-cmd --permanent --zone=public --add-service=samba.",
+      "optionReasons": [
+        "Urutan perintah salah (cmd terpisah setelah permanent).",
+        "Tidak ada perintah firewall-cmd.",
+        "Benar.",
+        "Format --add-service salah dan --zone tidak benar."
+      ]
+    },
+    {
+      "id": 48,
+      "question": "Perintah SQL yang digunakan untuk membuat database siswa adalah ….",
+      "options": [
+        "make database siswa",
+        "drop database siswa",
+        "create database siswa",
+        "apply database siswa"
+      ],
+      "answer": 2,
+      "explanation": "CREATE DATABASE membuat database baru.",
+      "optionReasons": [
+        "MAKE bukan perintah SQL.",
+        "DROP menghapus database.",
+        "Benar.",
+        "APPLY bukan perintah pembuatan database."
+      ]
+    },
+    {
+      "id": 49,
+      "question": "Pada sistem operasi CentOS, konfigurasi web server dapat dilakukan dengan menggunakan perintah ….",
+      "options": [
+        "nano /etc/httpd/conf/index.html",
+        "nano /etc/http/conf/index.html",
+        "nano /etc/httpd/conf/httpd.conf",
+        "nano /etc/http/conf/http.conf"
+      ],
+      "answer": 2,
+      "explanation": "File konfigurasi utama Apache di CentOS adalah /etc/httpd/conf/httpd.conf.",
+      "optionReasons": [
+        "index.html adalah halaman web, bukan file konfigurasi.",
+        "Direktori /etc/http tidak ada.",
+        "Benar.",
+        "Direktori dan nama file salah."
+      ]
+    },
+    {
+      "id": 50,
+      "question": "Dalam menyusun SOP pengelolaan teknologi informasi yang efektif harus memenuhi prinsip terukur, artinya ….",
+      "options": [
+        "SOP teknologi informasi harus selaras dengan kepentingan administrator",
+        "SOP teknologi informasi harus dapat diperbarui mengikuti perkembangan teknologi informasi",
+        "SOP teknologi informasi harus sesuai dengan visi, misi, tujuan organisasi dan regulasi yang berlaku",
+        "SOP teknologi informasi harus mengandung standar kualitas yang dapat diukur pencapaiannya"
+      ],
+      "answer": 3,
+      "explanation": "Prinsip terukur: SOP memuat standar kualitas yang pencapaiannya dapat diukur.",
+      "optionReasons": [
+        "SOP selaras dengan organisasi, bukan kepentingan administrator.",
+        "Ini prinsip dinamis.",
+        "Ini prinsip keselarasan.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 51,
+      "question": "Perintah yang digunakan untuk mengarahkan DNS server yang akan digunakan adalah ….",
+      "options": [
+        "nano /etc/named.conf",
+        "nano /etc/dns.conf",
+        "nano /etc/resolv.conf",
+        "nano /etc/resolv.config"
+      ],
+      "answer": 2,
+      "explanation": "/etc/resolv.conf berisi daftar nameserver yang dipakai sistem.",
+      "optionReasons": [
+        "named.conf adalah konfigurasi server DNS BIND, bukan penunjuk DNS klien.",
+        "File ini tidak ada.",
+        "Benar.",
+        "Ekstensi salah (.config)."
+      ]
+    },
+    {
+      "id": 52,
+      "question": "Pengguna melalui web client dapat melakukan query ke suatu database server menggunakan bahasa ….",
+      "options": ["HTTP", "SSL", "SQL", "Telnet"],
+      "answer": 2,
+      "explanation": "SQL (Structured Query Language) adalah bahasa untuk query ke database.",
+      "optionReasons": [
+        "HTTP adalah protokol web.",
+        "SSL adalah protokol enkripsi.",
+        "Benar.",
+        "Telnet adalah protokol remote."
+      ]
+    },
+    {
+      "id": 53,
+      "question": "SOP yang menjelaskan langkah-langkah kerja disertai dengan ilustrasi suatu aktivitas dibuat dalam format ….",
+      "options": ["Narasi", "Video", "Flowchart", "Gambar"],
+      "answer": 3,
+      "explanation": "Format gambar digunakan untuk langkah kerja yang disertai ilustrasi.",
+      "optionReasons": [
+        "Narasi untuk aktivitas pendek tanpa ilustrasi.",
+        "Video untuk penjelasan audio visual.",
+        "Flowchart untuk proses panjang dengan banyak entitas.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 54,
+      "question": "Salah satu karakteristik cloud computing adalah resource pooling, hal tersebut berarti ….",
+      "options": [
+        "sumber daya komputasi penyedia dikumpulkan untuk melayani banyak konsumen menggunakan model multi-penyewa, dengan sumber daya fisik dan virtual yang berbeda sesuai dengan permintaan konsumen",
+        "kemampuan yang tersedia untuk penyediaan sering kali tampak tidak terbatas bagi konsumen dan dapat disesuaikan dalam jumlah yang diperlukan setiap saat",
+        "konsumen dapat menentukan kemampuan komputasi sesuai dengan kebutuhan secara otomatis tanpa memerlukan interaksi manusia dengan setiap penyedia layanan",
+        "kemampuan cloud tersedia melalui jaringan dan dapat diakses melalui mekanisme standar melalui penggunaan platform client yang beragam"
+      ],
+      "answer": 0,
+      "explanation": "Resource pooling: sumber daya dikumpulkan untuk melayani banyak konsumen secara multi-tenant.",
+      "optionReasons": [
+        "Benar.",
+        "Ini rapid elasticity.",
+        "Ini on-demand self service.",
+        "Ini broad network access."
+      ]
+    },
+    {
+      "id": 55,
+      "question": "Mail server memiliki beberapa komponen diantaranya adalah Mail User Agent yang merupakan ….",
+      "options": [
+        "komponen yang bertugas mengatur pengiriman dan penerimaan email.",
+        "komponen yang bertugas menerima email dari MTA dan menyimpannya ke dalam mailbox",
+        "komponen yang bertugas menerima email dari MUA",
+        "komponen yang bertindak sebagai mail client."
+      ],
+      "answer": 3,
+      "explanation": "MUA adalah aplikasi mail client yang dipakai pengguna (mis. Thunderbird, Outlook).",
+      "optionReasons": [
+        "Ini peran MTA.",
+        "Ini peran MDA.",
+        "Ini peran MSA/MTA.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 56,
+      "question": "Perhatikan gambar berikut!\n\nBerdasarkan gambar di atas tentukan urutan proses yang dilakukan oleh web client ketika mengakses web server menggunakan alamat www.UT.com!",
+      "image": "images/stsi4302/dns-web.png",
+      "imageAlt": "Diagram Client Web (192.168.1.120, DNS 192.168.1.109), DNS Server Bind (192.168.1.109) dengan tabel www.UT.com = 192.168.1.105, dan Server Web (192.168.1.105)",
+      "options": [
+        "1. Client web melakukan query www.UT.com ke DNS server\n2. DNS Server memberi jawaban www.UT.com = 192.168.1.109 ke web client\n3. Web client melakukan request HTTP ke server yang beralamatkan 192.168.1.109\n4. Server memberi respon HTTP berupa halaman web dari web server",
+        "1. Client web melakukan query www.UT.com ke DNS server\n2. DNS server memberi jawaban www.UT.com = 192.168.1.105\n3. Web client melakukan request HTTP ke server yang beralamatkan 192.168.1.105\n4. Server memberi respon HTTP berupa halaman web dari web server",
+        "1. Web client melakukan request HTTP ke server yang beralamatkan 192.168.1.109\n2. Web client menerima respon HTTP\n3. Client web melakukan query www.UT.com ke DNS server\n4. DNS Server memberi jawaban www.UT.com = 192.168.1.109 ke web client",
+        "1. Client web melakukan query www.UT.com ke DNS server\n2. Web client menerima respon HTTP\n3. Web client melakukan request HTTP ke server yang beralamatkan 192.168.1.109\n4. DNS Server memberi jawaban www.UT.com = 192.168.1.105 ke web client"
+      ],
+      "answer": 1,
+      "explanation": "Klien bertanya ke DNS (192.168.1.109), DNS menjawab www.UT.com = 192.168.1.105 (sesuai tabel DNS), lalu klien mengirim request HTTP ke 192.168.1.105 dan menerima halaman web.",
+      "optionReasons": [
+        "192.168.1.109 adalah IP DNS server, bukan IP www.UT.com.",
+        "Benar.",
+        "Request HTTP tidak bisa dilakukan sebelum nama di-resolve.",
+        "Urutan acak dan IP web server salah."
+      ]
+    },
+    {
+      "id": 57,
+      "question": "DNS record yang digunakan untuk memberikan informasi mengenai server yang digunakan domain adalah ….",
+      "options": ["NS record", "PTR record", "A record", "AAAA record"],
+      "answer": 0,
+      "explanation": "NS (Name Server) record menunjukkan server DNS otoritatif untuk suatu domain.",
+      "optionReasons": [
+        "Benar.",
+        "PTR untuk reverse lookup.",
+        "A memetakan hostname ke IPv4.",
+        "AAAA memetakan hostname ke IPv6."
+      ]
+    },
+    {
+      "id": 58,
+      "question": "Port standard yang digunakan untuk mengelola server secara jarak jauh menggunakan SSH adalah ….",
+      "options": ["23", "25", "22", "5901"],
+      "answer": 2,
+      "explanation": "SSH menggunakan port 22.",
+      "optionReasons": [
+        "23 adalah Telnet.",
+        "25 adalah SMTP.",
+        "Benar.",
+        "5901 adalah VNC (display :1)."
+      ]
+    },
+    {
+      "id": 59,
+      "question": "Menurut anda gmail dari google termasuk pada layanan cloud jenis ….",
+      "options": [
+        "Platform as a service",
+        "Infrastructure as a service",
+        "Software as a service",
+        "Hardware as a service"
+      ],
+      "answer": 2,
+      "explanation": "Gmail adalah aplikasi jadi yang langsung dipakai pengguna melalui internet — SaaS.",
+      "optionReasons": [
+        "PaaS menyediakan platform untuk men-deploy aplikasi.",
+        "IaaS menyediakan VM, storage, jaringan.",
+        "Benar.",
+        "Bukan model layanan cloud NIST."
+      ]
+    },
+    {
+      "id": 60,
+      "question": "Perintah yang digunakan untuk mengkonfigurasi perangkat lunak yang menyediakan layanan imap dan pop3 pada sistem operasi CentOS adalah ….",
+      "options": [
+        "nano /etc/telnet/telnet.conf",
+        "nano /etc/postfix/main.conf",
+        "nano /etc/dovecot/dovecot.conf",
+        "nano /etc/pop3/pop3.conf"
+      ],
+      "answer": 2,
+      "explanation": "IMAP/POP3 disediakan Dovecot, konfigurasinya di /etc/dovecot/dovecot.conf.",
+      "optionReasons": [
+        "Telnet bukan layanan email.",
+        "Postfix adalah SMTP (file aslinya pun main.cf).",
+        "Benar.",
+        "File ini tidak ada."
+      ]
+    },
+    {
+      "id": 61,
+      "question": "Hypervisor yang berkinerja tinggi dan memastikan setiap virtual mesin diisolasi dari aktivitas perangkat lunak berbahaya adalah ….",
+      "options": [
+        "Hypervisor type 2",
+        "Hosted Architecture",
+        "Para virtualization",
+        "Baremetal architecture"
+      ],
+      "answer": 3,
+      "explanation": "Hypervisor bare-metal (tipe 1) berjalan langsung di hardware, berkinerja tinggi, dan mengisolasi VM dengan kuat.",
+      "optionReasons": [
+        "Tipe 2 berjalan di atas OS host, kinerja lebih rendah.",
+        "Hosted = tipe 2.",
+        "Para virtualization adalah teknik, bukan jenis hypervisor.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 62,
+      "question": "Area ini merupakan bagian dari perimeter, terdiri dari server yang dapat diakses dari internal maupun internet, area tersebut adalah ….",
+      "options": ["Server farm", "Demilitary zone", "Area publik", "Area internal (privat)"],
+      "answer": 1,
+      "explanation": "DMZ (Demilitarized Zone) berisi server yang dapat diakses dari jaringan internal maupun internet, mis. web server publik.",
+      "optionReasons": [
+        "Server farm adalah kumpulan server internal.",
+        "Benar.",
+        "Area publik = internet, bukan bagian perimeter organisasi.",
+        "Area internal tidak dapat diakses langsung dari internet."
+      ]
+    },
+    {
+      "id": 63,
+      "question": "Level data center yang dapat memastikan faktor ketersediaan sebesar 99,671% adalah ….",
+      "options": [
+        "Tier 1 - Basic",
+        "Tier 2 - Redundant Components",
+        "Tier 3 - Concurently Maintainable",
+        "Tier 4 - Fault tolerant"
+      ],
+      "answer": 0,
+      "explanation": "Tier 1 = 99,671% (±28,8 jam downtime/tahun).",
+      "optionReasons": [
+        "Benar.",
+        "Tier 2 = 99,741%.",
+        "Tier 3 = 99,982%.",
+        "Tier 4 = 99,995%."
+      ]
+    },
+    {
+      "id": 64,
+      "question": "Sintaks pada sistem operasi CentOS yang digunakan untuk mengelompokkan akun user1 ke dalam group Mahasiswa adalah ….",
+      "options": [
+        "groupadd user1 Mahasiswa",
+        "useradd user1 Mahasiswa",
+        "adduser user1 Mahasiswa",
+        "groupmod user1 Mahasiswa"
+      ],
+      "answer": 2,
+      "explanation": "Format adduser <user> <group> menambahkan user yang sudah ada ke dalam group. (Cara lain yang umum: usermod -aG Mahasiswa user1 atau gpasswd -a user1 Mahasiswa.)",
+      "optionReasons": [
+        "groupadd membuat group baru.",
+        "useradd membuat user baru, dan format argumen ini tidak valid.",
+        "Benar.",
+        "groupmod memodifikasi properti group (nama/GID)."
+      ]
+    },
+    {
+      "id": 65,
+      "question": "Perintah /mnt pada sistem operasi CentOS berisi ….",
+      "options": [
+        "direktori untuk mounting file sistem sementara",
+        "linux kernel dan file yang diperlukan seperti LILO dan GRUB",
+        "program bagian dari sistem operasi seperti cat dan cp",
+        "data layanan seperti HTTP, FTP"
+      ],
+      "answer": 0,
+      "explanation": "/mnt adalah titik mount sementara untuk file system.",
+      "optionReasons": [
+        "Benar.",
+        "Ini isi /boot.",
+        "Ini isi /bin.",
+        "Ini isi /srv."
+      ]
+    },
+    {
+      "id": 66,
+      "question": "Pembuatan user dengan menggunakan useradd pada CentOS akan menambahkan entri baru pada file /etc/shadow, hal tersebut digunakan untuk ....",
+      "options": [
+        "Menyimpan informasi pengguna",
+        "Menyimpan informasi password",
+        "Menyimpan informasi group",
+        "Menyimpan password group pribadi pengguna"
+      ],
+      "answer": 1,
+      "explanation": "/etc/shadow menyimpan password (hash) pengguna.",
+      "optionReasons": [
+        "Informasi pengguna ada di /etc/passwd.",
+        "Benar.",
+        "Informasi group ada di /etc/group.",
+        "Password group ada di /etc/gshadow."
+      ]
+    },
+    {
+      "id": 67,
+      "question": "Akun pengguna sistem operasi yang tidak mampu melakukan proses login adalah ....",
+      "options": [
+        "service account, daemon pada sistem operasi Windows",
+        "bin, daemon pada sistem operasi Windows",
+        "service account, bin pada sistem operasi Linux",
+        "bin, daemon pada sistem operasi Linux"
+      ],
+      "answer": 3,
+      "explanation": "bin dan daemon adalah akun sistem Linux yang tidak dapat login (shell-nya /sbin/nologin).",
+      "optionReasons": [
+        "daemon bukan akun Windows.",
+        "bin dan daemon adalah akun Linux, bukan Windows.",
+        "service account adalah istilah akun Windows.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 68,
+      "question": "Pengguna suatu organisasi berharap memperoleh alamat IP secara otomatis di komputernya agar dapat langsung terhubung ke jaringan, pengguna tersebut memerlukan ….",
+      "options": ["database server", "DNS server", "server aplikasi", "DHCP server"],
+      "answer": 3,
+      "explanation": "DHCP server memberikan konfigurasi IP secara otomatis.",
+      "optionReasons": [
+        "Database server menyimpan data.",
+        "DNS menerjemahkan nama domain.",
+        "Server aplikasi menjalankan aplikasi.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 69,
+      "question": "Metode instalasi yang digunakan untuk dapat meng-install beberapa sistem operasi yang digunakan secara bergantian pada satu perangkat komputer yang sama adalah ….",
+      "options": ["instalasi baru", "upgrade", "dual boot", "virtualisasi"],
+      "answer": 2,
+      "explanation": "Dual boot: beberapa OS terpasang, dipilih saat booting dan dipakai bergantian.",
+      "optionReasons": [
+        "Instalasi baru hanya satu OS.",
+        "Upgrade memperbarui OS yang ada.",
+        "Benar.",
+        "Virtualisasi menjalankan OS secara simultan, bukan bergantian."
+      ]
+    },
+    {
+      "id": 70,
+      "question": "Aktivitas administrator yang termasuk pada tindakan mencegah masalah sebelum terjadi untuk memastikan server tetap berjalan dengan optimal adalah ….",
+      "options": [
+        "mengganti perangkat disk yang mengalami kerusakan",
+        "melakukan instalasi ulang terhadap aplikasi yang bermasalah",
+        "melakukan restore data ke media penyimpanan baru",
+        "melakukan backup data secara berkala"
+      ],
+      "answer": 3,
+      "explanation": "Backup berkala adalah tindakan preventif (dilakukan sebelum masalah). Opsi lain adalah tindakan korektif.",
+      "optionReasons": [
+        "Korektif — setelah disk rusak.",
+        "Korektif — setelah aplikasi bermasalah.",
+        "Korektif — pemulihan setelah kehilangan data.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 71,
+      "question": "MBR (Master Boot Record) merupakan salah satu jenis skema tabel partisi yang mampu membentuk beberapa jenis partisi yang terdiri dari ….",
+      "options": [
+        "Partisi primer dan extended",
+        "Partisi primer, extended dan logik",
+        "Partisi primer, extended dan LBA",
+        "Partisi primer, logik dan LBA"
+      ],
+      "answer": 1,
+      "explanation": "MBR mendukung partisi primer, extended, dan logical (di dalam extended).",
+      "optionReasons": [
+        "Kurang lengkap — partisi logical tidak disebut.",
+        "Benar.",
+        "LBA adalah skema pengalamatan, bukan jenis partisi.",
+        "LBA bukan jenis partisi dan extended tidak disebut."
+      ]
+    },
+    {
+      "id": 72,
+      "question": "Mekanisme mounting menyebabkan suatu file dapat digunakan di lokasi tertentu. Mounting merupakan ….",
+      "options": [
+        "proses memasangkan disk ke bracket yang terdapat di server",
+        "proses mengaitkan sistem file pada suatu piranti ke struktur direktori tertentu.",
+        "proses membuat logical volume pada suatu partisi",
+        "proses mengelompokkan file pada suatu direktori yang terdapat di media penyimpanan"
+      ],
+      "answer": 1,
+      "explanation": "Mounting mengaitkan file system suatu perangkat ke sebuah direktori (mount point).",
+      "optionReasons": [
+        "Itu pemasangan fisik, bukan mounting.",
+        "Benar.",
+        "Itu lvcreate.",
+        "Itu pengorganisasian file biasa."
+      ]
+    },
+    {
+      "id": 73,
+      "question": "Perhatikan sinyal-sinyal DHCP berikut:\ni. DHCPDISCOVER\nii. DHCPREQUEST\niii. DHCPACK\niv. DHCPOFFER\nv. DHCPNACK\nvi. DHCPRELEASE\n\nInteraksi antara DHCP Client dan Server dalam pemasangan alamat IP adalah ....",
+      "options": [
+        "i ➔ ii ➔ iii ➔ iv",
+        "i ➔ vi ➔ ii ➔ iii",
+        "i ➔ iv ➔ ii ➔ iii",
+        "i ➔ ii ➔ vi ➔ v"
+      ],
+      "answer": 2,
+      "explanation": "DORA: DISCOVER (i) ➔ OFFER (iv) ➔ REQUEST (ii) ➔ ACK (iii).",
+      "optionReasons": [
+        "OFFER harus sebelum REQUEST.",
+        "RELEASE dipakai untuk melepas IP, bukan memperoleh.",
+        "Benar.",
+        "RELEASE dan NACK bukan bagian alur normal."
+      ]
+    },
+    {
+      "id": 74,
+      "question": "Perintah yang digunakan untuk mengubah konfigurasi DHCP Server pada sistem operasi CentOS adalah ….",
+      "options": [
+        "nano /etc/dhcpd.conf",
+        "nano /etc/dhcp.config.example",
+        "systemctl enable dhcpd.conf",
+        "yum /etc/dhcpd.conf"
+      ],
+      "answer": 0,
+      "explanation": "Konfigurasi DHCP server diedit di dhcpd.conf menggunakan editor (nano).",
+      "optionReasons": [
+        "Benar.",
+        "File contoh, tidak dibaca server.",
+        "systemctl enable mengaktifkan service, bukan mengedit konfigurasi.",
+        "yum adalah package manager."
+      ]
+    },
+    {
+      "id": 75,
+      "question": "Jenis DRC yang biaya operasionalnya paling murah dan server cadangan baru menjalankan aplikasi setelah terjadi musibah adalah ….",
+      "options": [
+        "Hot backup site",
+        "Warm backup site",
+        "Cold backup site",
+        "Recovery point objective"
+      ],
+      "answer": 2,
+      "explanation": "Cold site paling murah; sistem baru disiapkan/dijalankan setelah bencana terjadi.",
+      "optionReasons": [
+        "Hot site paling mahal dan selalu aktif.",
+        "Warm site lebih mahal dan sebagian sistem sudah siap.",
+        "Benar.",
+        "RPO adalah parameter, bukan jenis DRC."
+      ]
+    },
+    {
+      "id": 76,
+      "question": "Sintaks yang dapat digunakan untuk melakukan install ftp server pada sistem operasi CentOS adalah ….",
+      "options": [
+        "mkdir /etc/vsftpd/vsftpd.conf",
+        "systemctl vsftpd -y",
+        "yum install vsftpd -y",
+        "yum install ftp -y"
+      ],
+      "answer": 2,
+      "explanation": "vsftpd adalah FTP server; dipasang dengan yum install vsftpd.",
+      "optionReasons": [
+        "mkdir membuat direktori.",
+        "Sintaks systemctl tidak valid.",
+        "Benar.",
+        "Paket ftp adalah FTP client, bukan server."
+      ]
+    },
+    {
+      "id": 77,
+      "question": "Anda sebagai administrator CentOS hendak memasangkan hak akses pada file1.txt dengan ketentuan sebagai berikut:\n  Pemilik file : read, write dan execute\n  Group dari pemilik : read\n  Orang lain : read\n\nPerintah yang anda gunakan adalah ….",
+      "options": [
+        "chmod 755 file1.txt",
+        "chmod 744 file1.txt",
+        "chmod 765 file1.txt",
+        "chmod 644 file1.txt"
+      ],
+      "answer": 1,
+      "explanation": "rwx = 7, r-- = 4, r-- = 4 → 744.",
+      "optionReasons": [
+        "755 memberi group dan others r-x.",
+        "Benar.",
+        "765 memberi group rw- dan others r-x.",
+        "644 pemilik tidak punya execute."
+      ]
+    },
+    {
+      "id": 78,
+      "question": "Berdasarkan standar TIA-492, area data center yang merupakan ruang transisi utama antara backbone dengan kabel horizontal dan menampung switch yang terhubung ke server adalah ….",
+      "options": ["Entrance area", "HAD", "MDA", "ZDA"],
+      "answer": 1,
+      "explanation": "HDA (Horizontal Distribution Area — tertulis 'HAD' di soal) adalah titik transisi backbone ke kabel horizontal dan menampung switch LAN/SAN yang terhubung ke server di EDA.",
+      "optionReasons": [
+        "Entrance area adalah antarmuka dengan penyedia akses.",
+        "Benar (HDA).",
+        "MDA adalah main cross-connect/pusat backbone, bukan transisi ke horizontal.",
+        "ZDA adalah titik konsolidasi opsional antara HDA dan EDA."
+      ]
+    },
+    {
+      "id": 79,
+      "question": "Mekanisme RAID yang menyediakan kemampuan fault tolerance dengan menggunakan prinsip striping pada disk yang digunakan, informasi parity didistribusikan ke dalam masing-masing disk adalah ….",
+      "options": ["RAID 0", "RAID 1", "RAID 2", "RAID 5"],
+      "answer": 3,
+      "explanation": "RAID 5 = striping dengan satu parity terdistribusi di semua disk.",
+      "optionReasons": [
+        "RAID 0 tanpa parity, tanpa fault tolerance.",
+        "RAID 1 mirroring.",
+        "RAID 2 memakai kode Hamming di disk khusus, tidak terdistribusi.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 80,
+      "question": "Program yang berjalan secara otomatis dan berjalan di belakang layar, salah satunya adalah NFS-lock yang digunakan untuk ….",
+      "options": [
+        "Memetakan service RPC berdasarkan port yang digunakan",
+        "Mengaktifkan klien untuk mengakses folder sharing NFS",
+        "Menjalankan proses RPC agar mengizinkan NFS klien untuk mengunci file pada server",
+        "Menerjemahkan id pengguna dan group menjadi nama dan sebaliknya"
+      ],
+      "answer": 2,
+      "explanation": "nfs-lock menjalankan proses RPC (rpc.statd/lockd) sehingga klien NFS dapat mengunci file di server.",
+      "optionReasons": [
+        "Ini fungsi rpcbind.",
+        "Ini fungsi nfs-server/mount.",
+        "Benar.",
+        "Ini fungsi nfs-idmap."
+      ]
+    },
+    {
+      "id": 81,
+      "question": "Perhatikan gambar dan tabel berikut!\n\nGroup   | Shared Permission pada Folder A\nGroup A | Full Control\nGroup B | Read\nGroup C | Change\nGroup D | Read\n\nUser Y merupakan anggota dari group A, B dan D, maka hak akses Shared permission yang diperoleh oleh user Y adalah ….",
+      "image": "images/stsi4302/group-folder.png",
+      "imageAlt": "Diagram User X dan User Y sebagai anggota Group A–D yang mengakses FolderA",
+      "options": ["Read", "Change", "Write", "Full Control"],
+      "answer": 3,
+      "explanation": "Shared permission dari beberapa group juga kumulatif: Full Control (A) + Read (B) + Read (D) = Full Control.",
+      "optionReasons": [
+        "Terlalu rendah — ada Full Control dari Group A.",
+        "Change dari Group C, User Y bukan anggota Group C.",
+        "Write bukan jenis shared permission (yang ada Read, Change, Full Control).",
+        "Benar."
+      ]
+    },
+    {
+      "id": 82,
+      "question": "Sintaks yang digunakan untuk membuat folder yang akan dibagikan adalah ….",
+      "options": ["nano -p /share", "mkdir -p /share", "mv -p /share", "chmod -p /share"],
+      "answer": 1,
+      "explanation": "mkdir membuat direktori; -p membuat parent directory bila belum ada.",
+      "optionReasons": [
+        "nano adalah editor teks.",
+        "Benar.",
+        "mv memindahkan/mengganti nama file.",
+        "chmod mengubah hak akses."
+      ]
+    },
+    {
+      "id": 83,
+      "question": "Perintah SQL yang digunakan untuk menghapus database siswa adalah ….",
+      "options": [
+        "drop database siswa",
+        "create database siswa",
+        "delete database siswa",
+        "use database siswa"
+      ],
+      "answer": 0,
+      "explanation": "DROP DATABASE menghapus database beserta isinya.",
+      "optionReasons": [
+        "Benar.",
+        "CREATE membuat database.",
+        "DELETE menghapus baris data di tabel, bukan database.",
+        "USE memilih database aktif."
+      ]
+    },
+    {
+      "id": 84,
+      "question": "Pengaturan file homepage pada web server Apache yang terdapat pada file httpd.conf dilakukan pada parameter ….",
+      "options": [
+        "FolderIndex index.html",
+        "DirectoryIndex index.html",
+        "Homepage index.html",
+        "file /var/named/index.html"
+      ],
+      "answer": 1,
+      "explanation": "Direktif DirectoryIndex menentukan file default (homepage) saat direktori diakses.",
+      "optionReasons": [
+        "Direktif ini tidak ada.",
+        "Benar.",
+        "Direktif ini tidak ada.",
+        "/var/named adalah direktori zona DNS."
+      ]
+    },
+    {
+      "id": 85,
+      "question": "Dalam menyusun SOP pengelolaan teknologi informasi yang efektif harus memenuhi prinsip keselarasan, artinya ….",
+      "options": [
+        "SOP teknologi informasi harus mengandung standar kualitas yang dapat diukur pencapaiannya",
+        "SOP teknologi informasi harus selaras dengan kepentingan administrator",
+        "SOP teknologi informasi harus dapat diperbarui mengikuti perkembangan teknologi informasi",
+        "SOP teknologi informasi harus sesuai dengan visi, misi, tujuan organisasi dan regulasi yang berlaku"
+      ],
+      "answer": 3,
+      "explanation": "Prinsip keselarasan: SOP sesuai dengan visi, misi, tujuan organisasi, dan regulasi.",
+      "optionReasons": [
+        "Ini prinsip terukur.",
+        "Keselarasan dengan organisasi, bukan dengan administrator.",
+        "Ini prinsip dinamis.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 86,
+      "question": "Perintah yang digunakan untuk meng-install DNS adalah ….",
+      "options": [
+        "yum install bind-utils bin-*",
+        "nano install bind bind-utils bin-*",
+        "yum install bind bind-utils bin-*",
+        "nano /etc/resolv.config"
+      ],
+      "answer": 2,
+      "explanation": "DNS server BIND dipasang dengan yum install bind bind-utils.",
+      "optionReasons": [
+        "Paket bind (servernya) tidak ikut terpasang.",
+        "nano adalah editor, bukan package manager.",
+        "Benar.",
+        "Mengedit file, bukan instalasi."
+      ]
+    },
+    {
+      "id": 87,
+      "question": "Pengguna melalui web client dapat mengakses website yang terdapat di suatu web server secara default menggunakan protokol ….",
+      "options": ["SMTP - port 25", "SMTP - port 80", "HTTP - port 25", "HTTP - port 80"],
+      "answer": 3,
+      "explanation": "Website diakses dengan HTTP pada port default 80.",
+      "optionReasons": [
+        "SMTP untuk email.",
+        "SMTP bukan protokol web dan port 80 milik HTTP.",
+        "Port 25 milik SMTP.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 88,
+      "question": "SOP dengan format video digunakan untuk ….",
+      "options": [
+        "menggambarkan proses yang panjang dan melibatkan beberapa pelaksana",
+        "menjelaskan langkah-langkah kerja yang disertai dengan ilustrasi suatu aktivitas",
+        "menjelaskan aktivitas yang prosesnya pendek dan berulang",
+        "menjelaskan suatu aktivitas melalui peralatan audio visual"
+      ],
+      "answer": 3,
+      "explanation": "SOP format video menjelaskan aktivitas melalui media audio visual.",
+      "optionReasons": [
+        "Ini format flowchart.",
+        "Ini format gambar.",
+        "Ini format narasi.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 89,
+      "question": "Salah satu karakteristik cloud computing adalah measured service, hal tersebut berarti ….",
+      "options": [
+        "penggunaan sumber daya dapat dipantau, dikendalikan dan dilaporkan sehingga memberikan transparansi bagi penyedia dan konsumen terhadap layanan yang digunakan",
+        "kemampuan yang tersedia untuk penyediaan sering kali tampak tidak terbatas bagi konsumen dan dapat disesuaikan dalam jumlah yang diperlukan setiap saat",
+        "bagi konsumen, kemampuan yang tersedia untuk penyediaan sering kali tampak terbatas dan dapat disesuaikan dalam jumlah berapa pun setiap saat",
+        "kemampuan cloud tersedia melalui jaringan dan dapat diakses melalui mekanisme standar melalui penggunaan platform client yang beragam"
+      ],
+      "answer": 0,
+      "explanation": "Measured service: penggunaan sumber daya diukur, dipantau, dan dilaporkan secara transparan.",
+      "optionReasons": [
+        "Benar.",
+        "Ini rapid elasticity.",
+        "Definisi rapid elasticity yang keliru ('tampak terbatas').",
+        "Ini broad network access."
+      ]
+    },
+    {
+      "id": 90,
+      "question": "Mail server memiliki beberapa komponen diantaranya adalah Mail Delivery Agent yang merupakan ….",
+      "options": [
+        "Komponen yang bertindak sebagai mail client",
+        "Komponen yang bertugas menerima email dari MTA dan menyimpannya ke dalam mailbox",
+        "Komponen yang bertugas menerima email dari MUA",
+        "Komponen yang bertugas mengatur pengiriman dan penerimaan email"
+      ],
+      "answer": 1,
+      "explanation": "MDA menerima email dari MTA lalu menyimpannya ke mailbox pengguna.",
+      "optionReasons": [
+        "Ini MUA.",
+        "Benar.",
+        "Ini MSA/MTA.",
+        "Ini MTA."
+      ]
+    },
+    {
+      "id": 91,
+      "question": "Perhatikan gambar berikut!\n\nBerdasarkan gambar di atas tentukan urutan proses yang dilakukan oleh web client ketika mengakses web server menggunakan nama domain!",
+      "image": "images/stsi4302/dns-web.png",
+      "imageAlt": "Diagram Client Web (192.168.1.120, DNS 192.168.1.109), DNS Server Bind (192.168.1.109) dengan tabel www.UT.com = 192.168.1.105, dan Server Web (192.168.1.105)",
+      "options": [
+        "1. Query DNS www.UT.com\n2. Response www.UT.com = 192.168.1.109\n3. HTTP Request 192.168.1.109\n4. Response HTTP",
+        "1. Query DNS www.UT.com\n2. Response www.UT.com = 192.168.1.105\n3. HTTP Request 192.168.1.105\n4. Response HTTP",
+        "1. HTTP Request 192.168.1.109\n2. HTTP Response\n3. Query DNS www.UT.com\n4. Response www.UT.com = 192.168.1.105",
+        "1. Query DNS www.UT.com\n2. Response HTTP\n3. HTTP Request 192.168.1.109\n4. Response www.UT.com = 192.168.1.105"
+      ],
+      "answer": 1,
+      "explanation": "Query DNS ➔ DNS menjawab www.UT.com = 192.168.1.105 ➔ HTTP request ke 192.168.1.105 ➔ HTTP response.",
+      "optionReasons": [
+        "192.168.1.109 adalah IP DNS server.",
+        "Benar.",
+        "HTTP request tidak bisa sebelum resolusi DNS.",
+        "Urutan acak dan IP salah."
+      ]
+    },
+    {
+      "id": 92,
+      "question": "DNS record yang digunakan untuk menyimpan informasi hostname dan hubungannya dengan alamat IPv6 adalah ….",
+      "options": ["NS record", "PTR record", "A record", "AAAA record"],
+      "answer": 3,
+      "explanation": "AAAA record memetakan hostname ke alamat IPv6.",
+      "optionReasons": [
+        "NS menunjuk name server.",
+        "PTR untuk reverse lookup.",
+        "A untuk IPv4.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 93,
+      "question": "Virtual Network Computing merupakan aplikasi yang dapat mengontrol komputer lain dari jarak jauh. Untuk mengontrol komputer dari jarak jauh VNC memanfaatkan protokol ….",
+      "options": ["secure shell", "remote frame buffer", "telnet", "remote desktop"],
+      "answer": 1,
+      "explanation": "VNC menggunakan protokol RFB (Remote Frame Buffer).",
+      "optionReasons": [
+        "SSH adalah protokol remote berbasis teks (bisa dipakai untuk tunneling VNC, tetapi bukan protokol VNC).",
+        "Benar.",
+        "Telnet adalah remote berbasis teks tanpa enkripsi.",
+        "RDP adalah protokol milik Microsoft Remote Desktop."
+      ]
+    },
+    {
+      "id": 94,
+      "question": "Konsumen tidak mengelola atau mengontrol jaringan, server, media penyimpanan dan sistem operasi, akan tetapi konsumen memiliki control terhadap aplikasi yang digunakan dan pengaturan konfigurasi terhadap lingkungan hosting aplikasi, kondisi tersebut merupakan fitur pada jenis layanan ….",
+      "options": [
+        "Platform as a service",
+        "Infrastructure as a service",
+        "Software as a service",
+        "Hardware as a service"
+      ],
+      "answer": 0,
+      "explanation": "PaaS: konsumen mengontrol aplikasi dan konfigurasi lingkungan hosting, tanpa mengelola infrastruktur dan OS.",
+      "optionReasons": [
+        "Benar.",
+        "IaaS memberi kontrol atas OS dan storage.",
+        "SaaS tidak memberi kontrol atas aplikasi/hosting.",
+        "Bukan model layanan cloud NIST."
+      ]
+    },
+    {
+      "id": 95,
+      "question": "Perintah yang digunakan untuk melakukan instalasi mail server pada sistem operasi CentOS adalah ….",
+      "options": [
+        "yum install squerrelmail",
+        "yum install postfix",
+        "yum install dovecot",
+        "yum install telnet"
+      ],
+      "answer": 1,
+      "explanation": "Postfix adalah mail server (MTA/SMTP) di CentOS.",
+      "optionReasons": [
+        "SquirrelMail adalah webmail client.",
+        "Benar.",
+        "Dovecot adalah server IMAP/POP3 (pengambilan email), bukan MTA.",
+        "Telnet adalah protokol remote."
+      ]
+    },
+    {
+      "id": 96,
+      "question": "Teknik virtualisasi yang menyediakan simulasi lengkap dari perangkat keras yang mendasarinya sehingga semua perangkat lunak dapat dijalankan di mesin virtual adalah ….",
+      "options": [
+        "Full virtualization",
+        "Hosted Architecture",
+        "Para virtualization",
+        "Baremetal architecture"
+      ],
+      "answer": 0,
+      "explanation": "Full virtualization menyimulasikan hardware secara lengkap sehingga guest OS berjalan tanpa modifikasi.",
+      "optionReasons": [
+        "Benar.",
+        "Hosted architecture adalah jenis penempatan hypervisor (tipe 2).",
+        "Para virtualization butuh modifikasi guest OS.",
+        "Baremetal adalah jenis penempatan hypervisor (tipe 1)."
+      ]
+    },
+    {
+      "id": 97,
+      "question": "Suatu sistem perimeter terintegrasi yang memiliki kemampuan melakukan beberapa mekanisme keamanan dalam satu perangkat adalah ….",
+      "options": [
+        "Firewall",
+        "Unified Threat Management",
+        "Intrusion Prevention System",
+        "Virtual Private Network"
+      ],
+      "answer": 1,
+      "explanation": "UTM menggabungkan firewall, IPS, antivirus, filtering, VPN, dll. dalam satu perangkat.",
+      "optionReasons": [
+        "Firewall hanya menyaring lalu lintas.",
+        "Benar.",
+        "IPS hanya mendeteksi/mencegah intrusi.",
+        "VPN hanya mengamankan koneksi antarsite."
+      ]
+    },
+    {
+      "id": 98,
+      "question": "Level data center yang dapat memastikan faktor ketersediaan sebesar 99,741% adalah ….",
+      "options": [
+        "Tier 1 - Basic",
+        "Tier 2 - Redundant Components",
+        "Tier 3 - Concurently Maintainable",
+        "Tier 4 - Fault tolerant"
+      ],
+      "answer": 1,
+      "explanation": "Tier 2 = 99,741% (±22 jam downtime/tahun).",
+      "optionReasons": [
+        "Tier 1 = 99,671%.",
+        "Benar.",
+        "Tier 3 = 99,982%.",
+        "Tier 4 = 99,995%."
+      ]
+    },
+    {
+      "id": 99,
+      "question": "Sintaks pada sistem operasi CentOS yang digunakan untuk melihat daftar anggota dari group Mahasiswa adalah ….",
+      "options": [
+        "grouplist Mahasiswa",
+        "getlist group Mahasiswa",
+        "getent group Mahasiswa",
+        "groupmod -l Mahasiswa"
+      ],
+      "answer": 2,
+      "explanation": "getent group <nama> menampilkan entri group beserta daftar anggotanya.",
+      "optionReasons": [
+        "Perintah ini tidak ada.",
+        "Perintah ini tidak ada.",
+        "Benar.",
+        "groupmod memodifikasi group, bukan menampilkan anggota."
+      ]
+    },
+    {
+      "id": 100,
+      "question": "Perintah /etc pada sistem operasi CentOS berisi ….",
+      "options": [
+        "Sistem konfigurasi file dan skrip instalasi",
+        "Linux kernel dan file yang diperlukan seperti LILO dan GRUB",
+        "Program bagian dari sistem operasi seperti cat dan cp",
+        "Data layanan seperti HTTP, FTP"
+      ],
+      "answer": 0,
+      "explanation": "/etc berisi file konfigurasi sistem dan skrip.",
+      "optionReasons": [
+        "Benar.",
+        "Ini isi /boot.",
+        "Ini isi /bin.",
+        "Ini isi /srv."
+      ]
+    },
+    {
+      "id": 101,
+      "question": "Pembuatan user dengan menggunakan useradd pada CentOS akan menambahkan entri baru pada file /etc/gshadow, hal tersebut digunakan untuk ….",
+      "options": [
+        "menyimpan informasi password",
+        "menyimpan informasi pengguna",
+        "menyimpan informasi group pribadi pengguna",
+        "menyimpan password group pribadi pengguna"
+      ],
+      "answer": 3,
+      "explanation": "/etc/gshadow menyimpan password (hash) group, termasuk group pribadi user.",
+      "optionReasons": [
+        "Password user ada di /etc/shadow.",
+        "Informasi pengguna ada di /etc/passwd.",
+        "Informasi group ada di /etc/group.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 102,
+      "question": "Akun pengguna sistem operasi yang dibuat dan digunakan oleh sistem operasi adalah ....",
+      "options": [
+        "daemon, service account, bin pada sistem operasi Windows",
+        "service account pada sistem operasi Windows",
+        "service account pada sistem operasi Linux",
+        "daemon, service account, bin pada sistem operasi Linux"
+      ],
+      "answer": 3,
+      "explanation": "Akun sistem (system account) dibuat dan dipakai oleh OS/layanan, di Linux contohnya daemon, bin, dan akun layanan lain. (Kunci ini hasil analisis — opsi B juga mendekati; koreksi bila kunci resmi berbeda.)",
+      "optionReasons": [
+        "daemon dan bin bukan akun Windows.",
+        "Tidak lengkap dibanding opsi D.",
+        "Tidak lengkap — daemon dan bin tidak disebut.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 103,
+      "question": "Pegawai suatu organisasi berharap dapat mengakses suatu layanan dengan menggunakan nama domain, jenis server yang perlu Anda siapkan adalah ….",
+      "options": ["Database server", "DHCP server", "Server aplikasi", "DNS server"],
+      "answer": 3,
+      "explanation": "DNS server menerjemahkan nama domain menjadi alamat IP.",
+      "optionReasons": [
+        "Database server menyimpan data.",
+        "DHCP memberi IP otomatis.",
+        "Server aplikasi menjalankan aplikasi.",
+        "Benar."
+      ]
+    },
+    {
+      "id": 104,
+      "question": "Instalasi CentOS versi 7 memerlukan spesifikasi perangkat memori minimal sebesar ….",
+      "options": ["2 GB", "10 GB", "16 GB", "20 GB"],
+      "answer": 0,
+      "explanation": "Di antara pilihan, 2 GB RAM adalah kebutuhan memori minimal yang sesuai untuk CentOS 7. 10–20 GB lebih sesuai sebagai kebutuhan ruang disk.",
+      "optionReasons": [
+        "Benar.",
+        "Terlalu besar untuk kebutuhan RAM minimal.",
+        "Terlalu besar untuk kebutuhan RAM minimal.",
+        "Lebih sesuai sebagai kebutuhan ruang disk."
+      ]
+    },
+    {
+      "id": 105,
+      "question": "Aktivitas Administrator yang termasuk pada tindakan preventif adalah ….",
+      "options": [
+        "melakukan troubleshooting terhadap layanan server",
+        "melakukan perbaikan terhadap server yang rusak",
+        "melakukan instalasi sistem operasi",
+        "melakukan pemantauan terhadap kinerja server"
+      ],
+      "answer": 3,
+      "explanation": "Pemantauan kinerja server mendeteksi masalah lebih awal sebelum terjadi gangguan — tindakan preventif.",
+      "optionReasons": [
+        "Troubleshooting adalah tindakan korektif.",
+        "Perbaikan adalah tindakan korektif.",
+        "Instalasi OS adalah tahap implementasi, bukan pencegahan.",
+        "Benar."
+      ]
+    }
+  ]
+}
