@@ -87,13 +87,13 @@
         "Cold backup site",
         "Tape backup"
       ],
-      "answer": 0,
-      "explanation": "Hot site melakukan replikasi real-time sehingga titik pemulihan (RPO) paling baik — data yang hilang paling sedikit. (Catatan: bila 'paling tinggi' dimaknai nilai RPO terbesar/terburuk, jawabannya tape backup; kunci di sini mengikuti makna 'kualitas RPO terbaik'.)",
+      "answer": 2,
+      "explanation": "RPO adalah batas kehilangan data yang dapat ditoleransi, diukur dalam waktu. Nilai RPO paling tinggi berarti potensi kehilangan data paling besar. Di antara jenis DRC (hot, warm, cold), itu adalah cold backup site karena datanya tidak direplikasi terus-menerus.",
       "optionReasons": [
-        "Benar — replikasi real-time, RPO mendekati nol (kualitas tertinggi).",
-        "Sinkronisasi berkala, RPO lebih buruk dari hot site.",
-        "Hanya fasilitas kosong, RPO jauh lebih buruk.",
-        "Backup tape bukan jenis site DRC dan RPO-nya paling buruk."
+        "RPO paling rendah (mendekati nol) karena replikasi real-time.",
+        "RPO sedang karena data disinkronkan berkala.",
+        "Benar — tidak ada replikasi aktif, sehingga potensi kehilangan data paling besar.",
+        "Tape adalah media backup, bukan jenis site DRC."
       ]
     },
     {
@@ -1076,11 +1076,11 @@
         "groupmod user1 Mahasiswa"
       ],
       "answer": 2,
-      "explanation": "Format adduser <user> <group> menambahkan user yang sudah ada ke dalam group. (Cara lain yang umum: usermod -aG Mahasiswa user1 atau gpasswd -a user1 Mahasiswa.)",
+      "explanation": "Tidak ada pilihan yang sepenuhnya valid di CentOS; adduser adalah yang paling mendekati. Format adduser <user> <group> untuk memasukkan user ke group berlaku di Debian/Ubuntu, sedangkan di CentOS adduser sama dengan useradd (membuat user baru). Perintah yang benar di CentOS: usermod -aG Mahasiswa user1 atau gpasswd -a user1 Mahasiswa.",
       "optionReasons": [
         "groupadd membuat group baru.",
         "useradd membuat user baru, dan format argumen ini tidak valid.",
-        "Benar.",
+        "Paling mendekati — format ini valid di Debian/Ubuntu, bukan di CentOS.",
         "groupmod memodifikasi properti group (nama/GID)."
       ]
     },
