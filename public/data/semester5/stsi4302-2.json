@@ -234,13 +234,13 @@
         "Read & Execute",
         "Full Control"
       ],
-      "answer": 1,
-      "explanation": "NTFS permission bersifat kumulatif. User Y: Modify (A) + Read & Execute (B) + Read (D) = Modify. Catatan: kunci di PDF adalah D (Full Control). Akhir kalimat soal menulis \"user X\"; bila yang dimaksud memang User X (anggota B, C, D), jawabannya Full Control. Di sini \"user X\" dianggap salah ketik karena data yang diberikan adalah keanggotaan User Y.",
+      "answer": 3,
+      "explanation": "Hati-hati, soal ini menjebak: kalimat awal menyebut keanggotaan User Y, tetapi yang ditanyakan adalah hak akses User X. Dari gambar, User X adalah anggota group B, C, dan D. NTFS permission bersifat kumulatif: Read & Execute (B) + Full Control (C) + Read (D) = Full Control.",
       "optionReasons": [
-        "Terlalu rendah — Group A memberi Modify.",
-        "Benar untuk User Y — izin tertinggi dari group A, B, dan D.",
-        "Terlalu rendah — Group A memberi Modify.",
-        "Berasal dari Group C; User Y bukan anggotanya (jawaban ini hanya berlaku untuk User X)."
+        "Terlalu rendah — User X mendapat Full Control dari Group C.",
+        "Jebakan — ini hak akses User Y (group A, B, D), sedangkan yang ditanyakan User X.",
+        "Terlalu rendah — User X mendapat Full Control dari Group C.",
+        "Benar — di gambar, User X anggota group B, C, dan D; Group C memberi Full Control."
       ]
     },
     {
